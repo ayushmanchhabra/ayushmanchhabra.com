@@ -894,11 +894,15 @@ Which controls take 20% effort and have 80% impact? Let's get into it.
 
 ## Generic
 
+These controls apply to all types of digital assets.
+
 - **Asset Inventory:** Maintain a complete inventory of digital assets, tracking when each asset is added, updated, or decommissioned.
 - **Continuous Monitoring:** Monitor the state, availability, and activity of all digital assets to identify unauthorised changes and suspicious behaviour.
 - **Vulnerability Management:** Minimise time to remediation through timely patching or compensating controls such as firewall rules when patches are unavailable.
 
-## **Network (Device)**
+## **Network**
+
+These controls apply to networks and also devices running in that network such as routers, switches, loader balancers, servers and more.
 
 - **Ports & Services:** Identify exposed ports and running services, document their configurations, and ensure unnecessary services are disabled and required services hardened.
 - **Network Segmentation:** Isolate critical systems and restrict lateral movement between network segments.
@@ -906,11 +910,15 @@ Which controls take 20% effort and have 80% impact? Let's get into it.
 
 ## **Web Application**
 
+These controls apply to web applications.
+
 - **Dependency Management:** Maintain an inventory of application dependencies, identify vulnerable components, and prioritise remediation.
 - **Input Validation:** Validate and sanitise user-controlled input to prevent injection and other input-based attacks.
 - **Access Control:** Enforce server-side authentication and authorisation on every sensitive resource and operation to prevent unauthorised access and privilege escalation.
 
 ## **Web Server**
+
+These controls apply to web servers.
 
 - **Server Hardening:** Disable unnecessary modules, services, default accounts, sample applications, and administrative interfaces.
 - **Security Headers:** Configure appropriate HTTP security headers to mitigate common client-side attacks.
@@ -918,15 +926,19 @@ Which controls take 20% effort and have 80% impact? Let's get into it.
 
 ## **Mobile**
 
+These controls apply to mobile applications such as Android and iOS applications.
+
 - **Application Integrity:** Enforce application signing and runtime integrity checks to prevent tampering, repackaging, and unauthorised modification.
 - **Data & Secrets Storage:** Secure sensitive data, credentials, and cryptographic keys using Android Keystore / iOS Keychain.
 - **Network Security:** Enforce HTTPS, certificate validation, and SSL pinning where appropriate to protect communications.
 
 ## **Thick Client**
 
+These controls apply to thick clients.
+
 - **DLL Hijacking:** Prevent DLL search-order hijacking through secure library loading, absolute paths, and restricted write permissions.
 - **Privilege Management:** Enforce least privilege and prevent applications from running with unnecessary administrative permissions.
 - **Binary & Update Integrity:** Verify application binaries, dynamically loaded libraries, and software updates to prevent unauthorised modification.
 
-These are not based on any standard such as OWASP, MITRE or NIST. Simple to understand, easy to implement, and having lasting impact.
+The above controls are not based on any standard such as OWASP, MITRE or NIST. They are simple to understand, easy to implement, and having lasting impact.
 `});function Xl(e){let t=e.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);return t?{meta:Object.fromEntries(t[1].split(/\r?\n/).filter(e=>e.includes(`:`)).map(e=>{let t=e.indexOf(`:`);return[e.slice(0,t).trim(),e.slice(t+1).trim()]})),body:e.slice(t[0].length)}:{meta:{},body:e}}var Zl=Object.entries(Yl).map(([e,t])=>{let[,n,r]=e.match(/^\.\/([^/]+)\/(.+)\.md$/),{meta:i,body:a}=Xl(t);return{section:n,slug:r,title:r,date:r,...i,body:a}}).filter(e=>e.draft!==`true`).sort((e,t)=>t.date.localeCompare(e.date));[...new Set(Zl.map(e=>e.section))];var Ql=Object.fromEntries(Object.entries(Object.assign({"../assets/cyber/2025-10-01_1.jpeg":Kn,"../assets/cyber/2025-10-01_2.jpeg":qn,"../assets/cyber/2025-10-01_3.jpeg":Jn,"../assets/cyber/2025-10-01_4.jpeg":Yn,"../assets/cyber/2025-10-01_5.jpeg":Xn,"../assets/cyber/2025-10-01_6.jpeg":Zn,"../assets/cyber/2026-02-28_1.png":Qn,"../assets/cyber/2026-02-28_10.png":$n,"../assets/cyber/2026-02-28_11.png":er,"../assets/cyber/2026-02-28_12.png":tr,"../assets/cyber/2026-02-28_13.png":nr,"../assets/cyber/2026-02-28_14.png":rr,"../assets/cyber/2026-02-28_15.png":ir,"../assets/cyber/2026-02-28_16.png":ar,"../assets/cyber/2026-02-28_17.png":or,"../assets/cyber/2026-02-28_18.png":sr,"../assets/cyber/2026-02-28_19.png":cr,"../assets/cyber/2026-02-28_2.png":lr,"../assets/cyber/2026-02-28_3.png":ur,"../assets/cyber/2026-02-28_4.png":dr,"../assets/cyber/2026-02-28_5.png":fr,"../assets/cyber/2026-02-28_6.png":pr,"../assets/cyber/2026-02-28_7.png":mr,"../assets/cyber/2026-02-28_8.png":hr,"../assets/cyber/2026-02-28_9.png":gr,"../assets/cyber/2026-06-01.jpg":_r,"../assets/me.jpg":vr})).map(([e,t])=>[e.split(`/`).pop(),t]));function $l(){let{section:e,slug:t}=yt(),n=Zl.filter(t=>t.section===e),r=n.find(e=>e.slug===t);return(0,M.jsxs)(`div`,{children:[(0,M.jsx)(`nav`,{children:(0,M.jsxs)(`ul`,{className:`w-full flex items-center justify-end gap-3 sm:gap-6 lg:gap-10 pt-2 sm:pt-4 lg:pt-[30px] pr-4 sm:pr-8 lg:pr-[80px] h-auto lg:h-[50px]`,children:[(0,M.jsx)(`li`,{children:(0,M.jsx)(`a`,{className:`text-black font-semibold hover:text-gray-500 transition-colors duration-200 delay-100`,href:`#`,children:`Home`})}),(0,M.jsx)(`li`,{children:(0,M.jsx)(`a`,{className:`text-black font-semibold hover:text-gray-500 transition-colors duration-200 delay-100`,href:`#/tech`,children:`Blog`})}),(0,M.jsx)(`li`,{children:(0,M.jsx)(`a`,{className:`text-black font-semibold hover:text-gray-500 transition-colors duration-200 delay-100`,href:`#/poetry`,children:`Poetry`})}),(0,M.jsx)(`li`,{children:(0,M.jsx)(`a`,{className:`text-black font-semibold hover:text-gray-500 transition-colors duration-200 delay-100`,href:`mailto:ayushmxn@outlook.com`,rel:`noopener noreferrer`,target:`_blank`,children:`Contact`})})]})}),(0,M.jsx)(`section`,{className:`flex flex-col items-start`,children:(0,M.jsx)(`div`,{className:`w-full text-left`,children:(0,M.jsx)(`div`,{className:`p-[40px] pt-0 text-gray-800 leading-relaxed space-y-4`,children:(0,M.jsx)(Wl,{components:{h1:({children:e,...t})=>(0,M.jsx)(`h1`,{...t,className:`text-4xl sm:text-5xl font-bold text-gray-900`,children:e}),h2:({children:e,...t})=>(0,M.jsx)(`h2`,{...t,className:`text-3xl font-bold text-gray-900 mt-6`,children:e}),h3:({children:e,...t})=>(0,M.jsx)(`h3`,{...t,className:`text-2xl font-semibold text-gray-900 mt-4`,children:e}),a:({children:e,...t})=>(0,M.jsx)(`a`,{...t,className:`text-[#247BA0] underline hover:text-blue-700 transition-colors`,children:e}),img:({src:e,alt:t,...n})=>{let r=Ql[e];return r||console.warn(`Image not found: ${e}`),(0,M.jsx)(`img`,{...n,src:r||e,alt:t,className:`max-h-[400px] max-w-full border border-gray-300`})}},children:r?.body??``})})})}),(0,M.jsx)(`section`,{className:`p-[40px] pt-0`,children:(0,M.jsx)(`ul`,{className:`flex flex-col gap-4`,children:n.map(e=>(0,M.jsx)(`li`,{children:(0,M.jsxs)(`a`,{href:`#/${e.section}/${e.slug}`,className:`group block`,children:[(0,M.jsx)(`time`,{className:`text-sm text-gray-500`,children:new Date(e.date).toLocaleDateString(`en-US`,{year:`numeric`,month:`long`,day:`numeric`})}),(0,M.jsx)(`h3`,{className:`mt-0.5 text-lg font-semibold text-gray-800 group-hover:text-[#247BA0] transition-colors`,children:e.title}),(0,M.jsx)(`p`,{className:`mt-0.5 text-gray-600`,children:e.subtitle}),(0,M.jsx)(`span`,{className:`mt-1 inline-block text-xs font-semibold uppercase tracking-wide text-[#247BA0]`,children:e.category})]})},e.slug))})})]})}function eu(){let{date:e}=yt();return(0,M.jsx)(Vt,{to:e?`/cyber/${e}`:`/cyber`,replace:!0})}function tu(){return(0,M.jsx)(On,{children:(0,M.jsxs)(Wt,{children:[(0,M.jsx)(Ht,{path:`/`,element:(0,M.jsx)(Gn,{})}),(0,M.jsx)(Ht,{path:`/:section`,element:(0,M.jsx)($l,{})}),(0,M.jsx)(Ht,{path:`/:section/:slug`,element:(0,M.jsx)($l,{})}),(0,M.jsx)(Ht,{path:`/blog/post`,element:(0,M.jsx)(eu,{})}),(0,M.jsx)(Ht,{path:`/blog/post/:date`,element:(0,M.jsx)(eu,{})})]})})}(0,Bn.createRoot)(document.getElementById(`root`)).render((0,M.jsx)(v.StrictMode,{children:(0,M.jsx)(tu,{})}));

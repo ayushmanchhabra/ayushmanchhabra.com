@@ -1,6 +1,7 @@
 import Markdown from "react-markdown";
 import { useParams } from "react-router-dom";
 
+import CodeBlock from "../components/CodeBlock";
 import { posts } from "../content/index";
 
 const images = Object.fromEntries(
@@ -64,6 +65,15 @@ export default function Post() {
                     <div className="p-[40px] pt-0 text-gray-800 leading-relaxed space-y-4">
                         <Markdown
                             components={{
+                                pre: CodeBlock,
+                                code: ({ children, ...props }) => (
+                                    <code
+                                        {...props}
+                                        className="rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 font-mono text-[0.88em] text-[#b4258f]"
+                                    >
+                                        {children}
+                                    </code>
+                                ),
                                 h1: ({ children, ...props }) => (
                                     <h1
                                         {...props}

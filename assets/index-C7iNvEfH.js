@@ -748,7 +748,7 @@ Using \`git-dumper\`, dump the Git repository.
 
 I come across a file \`check_ping.php\` which accepts any IP via GET request without proper input validation.
 
-\`\`\`shell
+\`\`\`php
 ┌──(kali㉿kali)-[~/src]
 └─$ cat ./check_ping.php
 <?php
@@ -1091,61 +1091,72 @@ date: 2026-12-21
 category: Tools
 ---
 
-# The 80/20 Cyber Security Baseline
+# Introducing Surface
 
 **Author**: [Ayushman Chhabra](/#/blog/author/Ayushman%20Chhabra)
 
-**Published**: 2026-12-06
+**Published**: 2026-12-21
 
-**Modified**: 2026-12-06
+**Modified**: 2026-12-28
 
-I've been practicing cyber security for almost 3 years now. Whenever I see vulnerbilities, I think what is the 20% effort that could have been put in initially to mitigate 80% of the problems. This is not related or derived from any existing standards. Even today, I follow these controls during a security engagement or when building software.
+MailVet is an API that identifies disposable email addresses. Disposable inboxes are
+short-lived or public: they expire after minutes or days, or anyone can read
+them. Either way, they break the link between an account and a real person who
+can be reached and held to account.
 
-## Generic
+Keeping them out stops free-tier and trial abuse, raises the cost of fraud and
+spam, protects your sender reputation, and helps you meet KYC and "working
+contact" requirements.
 
-These controls apply to all types of digital assets.
+MailVet doesn't just say yes or no. It tells throwaway inboxes apart from
+privacy relays such as Apple's Hide My Email and Firefox Relay, which forward
+to a real inbox, and returns a score with the reasons behind it. You decide
+what to do: block, add a verification step, or let it through.
 
-- **Asset Inventory:** Maintain a complete inventory of digital assets, tracking when each asset is added, updated, or decommissioned.
-- **Continuous Monitoring:** Monitor the state, availability, and activity of all digital assets to identify unauthorised changes and suspicious behaviour.
-- **Vulnerability Management:** Minimise time to remediation through timely patching or compensating controls such as firewall rules when patches are unavailable.
+Surface in action:
 
-## **Network**
+\`\`\`shell
+└─$ ~/go/bin/surface ayushmanchhabra.com
 
-These controls apply to networks and also devices running in that network such as routers, switches, loader balancers, servers and more.
+                    ____
+   _______  _______/ __/___ _________
+  / ___/ / / / ___/ /_/ __ \`/ ___/ _ \\
+ (__  ) /_/ / /  / __/ /_/ / /__/  __/
+/____/\\__,_/_/  /_/  \\__,_/\\___/\\___/
+			attack surface discovery dev
 
-- **Ports & Services:** Identify exposed ports and running services, document their configurations, and ensure unnecessary services are disabled and required services hardened.
-- **Network Segmentation:** Isolate critical systems and restrict lateral movement between network segments.
-- **Authentication:** Enforce secure authentication across services, eliminate default and weak credentials, and prefer key-based authentication where appropriate.
+[WRN] Only scan domains you own or are authorized to test.
+[INF] Enumerating subdomains for ayushmanchhabra.com
+[INF] Resolving DNS records for ayushmanchhabra.com
+[INF] dns: existing hosts total=8 existing=1
+[INF] Looking up IP ownership for ayushmanchhabra.com
+[INF] Discovering cloud services and identity providers for ayushmanchhabra.com
+[INF] Probing web servers for ayushmanchhabra.com
+[INF] web: probing targets=2
+[INF] Collecting TLS certificates for ayushmanchhabra.com
+[INF] Found 8 subdomains, 6 DNS records, 0 cloud assets, 2 web pages, 1 certificate in 44s
+[subdomain] ayushmanchhabra.com [input]
+[subdomain] notes.ayushmanchhabra.com [crtsh,subdomaincenter]
+[subdomain] ottermap-task.ayushmanchhabra.com [crtsh]
+[subdomain] resume.ayushmanchhabra.com [crtname,crtsh]
+[subdomain] tmg.ayushmanchhabra.com [crtsh,subdomaincenter]
+[subdomain] www.ayushmanchhabra.com
+[subdomain] www.notes.ayushmanchhabra.com [subdomaincenter]
+[subdomain] www.tmg.ayushmanchhabra.com [subdomaincenter]
+[dns] ayushmanchhabra.com [A] [185.199.108.153]
+[dns] ayushmanchhabra.com [A] [185.199.109.153]
+[dns] ayushmanchhabra.com [A] [185.199.110.153]
+[dns] ayushmanchhabra.com [A] [185.199.111.153]
+[dns] ayushmanchhabra.com [NS] [dns1.registrar-servers.com]
+[dns] ayushmanchhabra.com [NS] [dns2.registrar-servers.com]
+[ipdr] 185.199.108.153 [AS54113 Fastly, Inc.] [San Francisco] [California] [US]
+[ipdr] 185.199.109.153 [AS54113 Fastly, Inc.] [San Francisco] [California] [US]
+[ipdr] 185.199.110.153 [AS54113 Fastly, Inc.] [San Francisco] [California] [US]
+[ipdr] 185.199.111.153 [AS54113 Fastly, Inc.] [San Francisco] [California] [US]
+[web] http://ayushmanchhabra.com:80 [301] [https://ayushmanchhabra.com/] [301 Moved Permanently] [Fastly,GitHub Pages,Varnish]
+[web] https://ayushmanchhabra.com:443 [200] [Ayushman Chhabra] [Fastly,GitHub Pages,Varnish]
+[cert] ayushmanchhabra.com:443 [ayushmanchhabra.com] [issuer: YR1] [expires 2027-03-16] [tls12,tls13] [pq: X25519MLKEM768] [RSA-2048]
+\`\`\`
 
-## **Web Application**
-
-These controls apply to web applications.
-
-- **Dependency Management:** Maintain an inventory of application dependencies, identify vulnerable components, and prioritise remediation.
-- **Input Validation:** Validate and sanitise user-controlled input to prevent injection and other input-based attacks.
-- **Access Control:** Enforce server-side authentication and authorisation on every sensitive resource and operation to prevent unauthorised access and privilege escalation.
-
-## **Web Server**
-
-These controls apply to web servers.
-
-- **Server Hardening:** Disable unnecessary modules, services, default accounts, sample applications, and administrative interfaces.
-- **Security Headers:** Configure appropriate HTTP security headers to mitigate common client-side attacks.
-- **SSL/TLS Configuration:** Enforce HTTPS, maintain valid certificates, and use secure TLS configurations and cipher suites.
-
-## **Mobile**
-
-These controls apply to mobile applications such as Android and iOS applications.
-
-- **Application Integrity:** Enforce application signing and runtime integrity checks to prevent tampering, repackaging, and unauthorised modification.
-- **Data & Secrets Storage:** Secure sensitive data, credentials, and cryptographic keys using Android Keystore / iOS Keychain.
-- **Network Security:** Enforce HTTPS, certificate validation, and SSL pinning where appropriate to protect communications.
-
-## **Thick Client**
-
-These controls apply to thick clients.
-
-- **DLL Hijacking:** Prevent DLL search-order hijacking through secure library loading, absolute paths, and restricted write permissions.
-- **Privilege Management:** Enforce least privilege and prevent applications from running with unnecessary administrative permissions.
-- **Binary & Update Integrity:** Verify application binaries, dynamically loaded libraries, and software updates to prevent unauthorised modification.
+Try it out now: [https://mailvet.asyncawake.studio/](https://mailvet.asyncawake.studio/)
 `});function Ql(e){let t=e.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);return t?{meta:Object.fromEntries(t[1].split(/\r?\n/).filter(e=>e.includes(`:`)).map(e=>{let t=e.indexOf(`:`);return[e.slice(0,t).trim(),e.slice(t+1).trim()]})),body:e.slice(t[0].length)}:{meta:{},body:e}}var $l=Object.entries(Zl).map(([e,t])=>{let[,n,r]=e.match(/^\.\/([^/]+)\/(.+)\.md$/),{meta:i,body:a}=Ql(t);return{section:n,slug:r,title:r,date:r,...i,body:a}}).filter(e=>e.draft!==`true`).sort((e,t)=>t.date.localeCompare(e.date));[...new Set($l.map(e=>e.section))];var eu=Object.fromEntries(Object.entries(Object.assign({"../assets/cyber/2026-02-28_1.png":Jn,"../assets/cyber/2026-02-28_10.png":Yn,"../assets/cyber/2026-02-28_11.png":Xn,"../assets/cyber/2026-02-28_12.png":Zn,"../assets/cyber/2026-02-28_13.png":Qn,"../assets/cyber/2026-02-28_14.png":$n,"../assets/cyber/2026-02-28_15.png":er,"../assets/cyber/2026-02-28_16.png":tr,"../assets/cyber/2026-02-28_17.png":nr,"../assets/cyber/2026-02-28_18.png":rr,"../assets/cyber/2026-02-28_19.png":ir,"../assets/cyber/2026-02-28_2.png":ar,"../assets/cyber/2026-02-28_3.png":or,"../assets/cyber/2026-02-28_4.png":sr,"../assets/cyber/2026-02-28_5.png":cr,"../assets/cyber/2026-02-28_6.png":lr,"../assets/cyber/2026-02-28_7.png":ur,"../assets/cyber/2026-02-28_8.png":dr,"../assets/cyber/2026-02-28_9.png":fr,"../assets/cyber/2026-06-01.jpg":pr,"../assets/me.jpg":mr})).map(([e,t])=>[e.split(`/`).pop(),t]));function tu(){let{section:e,slug:t}=St(),n=$l.filter(t=>t.section===e),r=n.find(e=>e.slug===t);return(0,M.jsxs)(`div`,{children:[(0,M.jsx)(`nav`,{children:(0,M.jsxs)(`ul`,{className:`w-full flex items-center justify-end gap-3 sm:gap-6 lg:gap-10 pt-2 sm:pt-4 lg:pt-[30px] pr-4 sm:pr-8 lg:pr-[80px] h-auto lg:h-[50px]`,children:[(0,M.jsx)(`li`,{children:(0,M.jsx)(`a`,{className:`text-black font-semibold hover:text-gray-500 transition-colors duration-200 delay-100`,href:`#`,children:`Home`})}),(0,M.jsx)(`li`,{children:(0,M.jsx)(`a`,{className:`text-black font-semibold hover:text-gray-500 transition-colors duration-200 delay-100`,href:`#/tech`,children:`Blog`})}),(0,M.jsx)(`li`,{children:(0,M.jsx)(`a`,{className:`text-black font-semibold hover:text-gray-500 transition-colors duration-200 delay-100`,href:`#/poetry`,children:`Poetry`})}),(0,M.jsx)(`li`,{children:(0,M.jsx)(`a`,{className:`text-black font-semibold hover:text-gray-500 transition-colors duration-200 delay-100`,href:`mailto:ayushmxn@outlook.com`,rel:`noopener noreferrer`,target:`_blank`,children:`Contact`})})]})}),(0,M.jsx)(`section`,{className:`flex flex-col items-start`,children:(0,M.jsx)(`div`,{className:`w-full text-left`,children:(0,M.jsx)(`div`,{className:`p-[40px] pt-0 text-gray-800 leading-relaxed space-y-4`,children:(0,M.jsx)(Bl,{components:{pre:Xl,code:({children:e,...t})=>(0,M.jsx)(`code`,{...t,className:`rounded border border-gray-200 bg-gray-100 px-1.5 py-0.5 font-mono text-[0.88em] text-[#b4258f]`,children:e}),h1:({children:e,...t})=>(0,M.jsx)(`h1`,{...t,className:`text-4xl sm:text-5xl font-bold text-gray-900`,children:e}),h2:({children:e,...t})=>(0,M.jsx)(`h2`,{...t,className:`text-3xl font-bold text-gray-900 mt-6`,children:e}),h3:({children:e,...t})=>(0,M.jsx)(`h3`,{...t,className:`text-2xl font-semibold text-gray-900 mt-4`,children:e}),a:({children:e,...t})=>(0,M.jsx)(`a`,{...t,className:`text-[#247BA0] underline hover:text-blue-700 transition-colors`,children:e}),img:({src:e,alt:t,...n})=>{let r=eu[e];return r||console.warn(`Image not found: ${e}`),(0,M.jsx)(`img`,{...n,src:r||e,alt:t,className:`max-h-[400px] max-w-full border border-gray-300`})}},children:r?.body??``})})})}),(0,M.jsx)(`section`,{className:`p-[40px] pt-0`,children:(0,M.jsx)(`ul`,{className:`flex flex-col gap-4`,children:n.map(e=>(0,M.jsx)(`li`,{children:(0,M.jsxs)(`a`,{href:`#/${e.section}/${e.slug}`,className:`group block`,children:[(0,M.jsx)(`time`,{className:`text-sm text-gray-500`,children:new Date(e.date).toLocaleDateString(`en-US`,{year:`numeric`,month:`long`,day:`numeric`})}),(0,M.jsx)(`h3`,{className:`mt-0.5 text-lg font-semibold text-gray-800 group-hover:text-[#247BA0] transition-colors`,children:e.title}),(0,M.jsx)(`p`,{className:`mt-0.5 text-gray-600`,children:e.subtitle}),(0,M.jsx)(`span`,{className:`mt-1 inline-block text-xs font-semibold uppercase tracking-wide text-[#247BA0]`,children:e.category})]})},e.slug))})})]})}function nu(){let{date:e}=St();return(0,M.jsx)(Wt,{to:e?`/cyber/${e}`:`/cyber`,replace:!0})}function ru(){return(0,M.jsx)(An,{children:(0,M.jsxs)(Kt,{children:[(0,M.jsx)(A,{path:`/`,element:(0,M.jsx)(qn,{})}),(0,M.jsx)(A,{path:`/:section`,element:(0,M.jsx)(tu,{})}),(0,M.jsx)(A,{path:`/:section/:slug`,element:(0,M.jsx)(tu,{})}),(0,M.jsx)(A,{path:`/blog/post`,element:(0,M.jsx)(nu,{})}),(0,M.jsx)(A,{path:`/blog/post/:date`,element:(0,M.jsx)(nu,{})})]})})}(0,Hn.createRoot)(document.getElementById(`root`)).render((0,M.jsx)(v.StrictMode,{children:(0,M.jsx)(ru,{})}));
